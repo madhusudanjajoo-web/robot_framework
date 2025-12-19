@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.3 on win32)" generated="2025-12-11T21:36:33.419388" rpa="false" schemaversion="5">
+<suite id="s1" name="testDemo2" source="C:\Users\mjaju\PycharmProjects\Py_robot_training\tests\testDemo2.robot">
+<test id="s1-t1" name="Validate Successful Login" line="20">
+<kw name="Open the browser with URL" owner="resource" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-12-11T21:36:33.920962" level="INFO">Opening browser 'Chrome' to base url 'https://fcc-ext.okta.com/'.</msg>
+<arg>${url}</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-12-11T21:36:33.920637" elapsed="4.559788"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-12-11T21:36:38.480885" elapsed="0.075778"/>
+</kw>
+<kw name="Wait For Condition" owner="SeleniumLibrary">
+<arg>return document.readyState == "complete"</arg>
+<doc>Waits until ``condition`` is true or ``timeout`` expires.</doc>
+<status status="PASS" start="2025-12-11T21:36:38.556948" elapsed="0.038174"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=input28</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-11T21:36:38.595487" elapsed="1.438534"/>
+</kw>
+<status status="PASS" start="2025-12-11T21:36:33.919646" elapsed="6.114586"/>
+</kw>
+<kw name="Fill in the login form">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-11T21:36:40.037363" level="INFO">Typing text 'hnsbilling@hughes.com' into text field 'id:input28'.</msg>
+<arg>id:input28</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-11T21:36:40.036958" elapsed="0.252119"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-12-11T21:36:40.289774" level="INFO">Typing password into text field 'id:input36'.</msg>
+<msg time="2025-12-11T21:36:40.367377" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:input36</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-11T21:36:40.289391" elapsed="0.198070"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-12-11T21:36:40.488322" level="INFO">Clicking button 'xpath://*[@id="form20"]/div[2]/input'.</msg>
+<arg>xpath://*[@id="form20"]/div[2]/input</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-11T21:36:40.487846" elapsed="0.148054"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${valid_password}</arg>
+<status status="PASS" start="2025-12-11T21:36:40.036231" elapsed="0.599915"/>
+</kw>
+<kw name="wait until Element is located in the page">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${element}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-12-11T21:36:40.637741" elapsed="3.210726"/>
+</kw>
+<arg>${Service_Now_Block}</arg>
+<status status="PASS" start="2025-12-11T21:36:40.636847" elapsed="3.211822"/>
+</kw>
+<kw name="verify Tile sections">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2025-12-11T21:36:43.849796" level="INFO">@{expected_list} = [ ServiceNow ]</msg>
+<var>@{expected_list}</var>
+<arg>ServiceNow</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.849535" elapsed="0.000317"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2025-12-11T21:36:43.865469" level="INFO">${elements} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="4afe19aa1e8f82727a4bb0dfe0633cd4", element="f.F51DAE30FAE2A54C712DB90B01FF9648.d.A31A2D1C61CF44CDB83F543E6564E681.e.41")&gt;]</msg>
+<var>${elements}</var>
+<arg>css:.chiclet--footer</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.850069" elapsed="0.015453"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2025-12-11T21:36:43.865890" level="INFO">@{actual_list} = [ ]</msg>
+<var>@{actual_list}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.865698" elapsed="0.000227"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-11T21:36:43.887900" level="INFO">ServiceNow</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.866359" elapsed="0.021650"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actual_list}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.888345" elapsed="0.023584"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="4afe19aa1e8f82727a4bb0dfe0633cd4", element="f.F51DAE30FAE2A54C712DB90B01FF9648.d.A31A2D1C61CF44CDB83F543E6564E681.e.41")&gt;</var>
+<status status="PASS" start="2025-12-11T21:36:43.866230" elapsed="0.045795"/>
+</iter>
+<var>${element}</var>
+<value>@{elements}</value>
+<status status="PASS" start="2025-12-11T21:36:43.866015" elapsed="0.046096"/>
+</for>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${expected_list}</arg>
+<arg>${actual_list}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.912297" elapsed="0.000286"/>
+</kw>
+<status status="PASS" start="2025-12-11T21:36:43.849221" elapsed="0.063462"/>
+</kw>
+<kw name="Select the tile">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2025-12-11T21:36:43.913536" level="INFO">Clicking link 'xpath://*[@id="main-content"]/section/section/section/div/section/div/a'.</msg>
+<arg>xpath://*[@id="main-content"]/section/section/section/div/section/div/a</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-11T21:36:43.913335" elapsed="0.375417"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-12-11T21:37:04.290472" level="INFO">Slept 20 seconds.</msg>
+<arg>20</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-12-11T21:36:44.289245" elapsed="20.001414"/>
+</kw>
+<arg>ServiceNow</arg>
+<status status="PASS" start="2025-12-11T21:36:43.913020" elapsed="20.377847"/>
+</kw>
+<status status="PASS" start="2025-12-11T21:36:33.918455" elapsed="30.372840"/>
+</test>
+<doc>To validate the Login form</doc>
+<status status="PASS" start="2025-12-11T21:36:33.422672" elapsed="30.870167"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="testDemo2" id="s1" pass="1" fail="0" skip="0">testDemo2</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
